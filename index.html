@@ -1,0 +1,30 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'unsafe-inline'; img-src 'self'; manifest-src 'self'; connect-src 'self'; worker-src 'self'; base-uri 'none'; form-action 'none'"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><title>Budget entry</title>
+<link rel="manifest" href="manifest.json"><link rel="apple-touch-icon" href="icon.png"><meta name="apple-mobile-web-app-capable" content="yes">
+<style>
+:root{color-scheme:light;box-sizing:border-box;padding:env(safe-area-inset-top,0) 0 env(safe-area-inset-bottom,0)}*{box-sizing:border-box}[hidden]{display:none!important}
+body{margin:0;background:#ECEFF1;color:#263238;font:16px/1.35 system-ui,sans-serif}main{max-width:28rem;margin:auto;padding:14px}
+button,select,input{font:inherit;color:inherit;border:0;border-radius:14px;background:#FFFFFF;min-height:44px}
+#top{display:flex;justify-content:space-between;gap:10px;margin-bottom:12px}#loc{display:flex;background:#FFFFFF;border-radius:22px;padding:3px}#loc button{background:none;border-radius:20px;padding:0 18px;min-height:38px;color:#455A64}#loc button[aria-pressed=true]{background:#263238;color:#80CBC4;font-weight:600}#d{border-radius:22px;padding:0 14px}
+details{background:#FFFFFF;border-radius:18px;padding:12px 16px;margin-bottom:10px}summary{list-style:none;cursor:pointer}summary::-webkit-details-marker{display:none}
+#sum small{display:block;color:#455A64}#sum strong{font-size:1.7rem}#sum::after{content:"⌄";float:right;margin-top:-2.2rem;color:#455A64;font-size:1.4rem}
+.row{display:flex;justify-content:space-between;align-items:center;gap:8px;padding:7px 0;border-top:1px solid #CFD8DC}.row button{width:40px;min-height:36px;flex:none}
+.amt{display:flex;justify-content:center;align-items:baseline;gap:8px;padding:8px 0 12px;color:#263238;font-size:1.5rem}.amt input{background:none;width:7ch;font-size:3.2rem;font-weight:600;color:#263238;text-align:center;border-bottom:2px solid #CFD8DC;border-radius:0}
+.g3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin-bottom:10px}.g3 button{display:flex;flex-direction:column;align-items:center;justify-content:center;min-height:68px;padding:4px;font-size:.85rem}.g3 button:active{background:#263238;color:#80CBC4}.g3 i{font-style:normal;font-size:1.4rem}
+#inc summary{color:#455A64}#inc summary::after{content:"⌄";float:right}#icat{margin:10px 0 0}#icat button{background:#ECEFF1}
+button.link{background:none;color:#263238;padding:0 4px}#n{width:100%;padding:0 14px}#ok{color:#263238;margin:0}
+.file{margin-top:10px;display:flex;justify-content:space-between;background:#ECEFF1;border-radius:14px;padding:12px 16px;margin-bottom:10px}#fa{color:#263238}
+#put{width:100%;background:#263238;color:#80CBC4;font-weight:600}#alt{display:flex;justify-content:space-between}p{color:#455A64;font-size:.85rem}textarea{width:100%}
+.g3 svg{width:28px;height:28px;margin-bottom:6px;fill:none;stroke:#3E9E96;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}.g3 button:active{background:#CFD8DC}
+</style></head><body><main>
+<div id="top"><div id="loc"></div><select id="d" aria-label="Month"></select></div>
+<details><summary id="sum"></summary><div id="br"></div><label class="file"><span id="fs">Choose budget file</span><span id="fa">Choose</span><input type="file" id="file" accept=".xlsx" hidden></label>
+</details>
+<form id="f"><label class="amt"><span id="cur">₹</span><input type="number" id="a" min="0.01" step="0.01" inputmode="decimal" placeholder="0" aria-label="Amount" required></label>
+<div class="g g3" id="cat"></div><details id="inc"><summary>Income &amp; savings</summary><div class="g g3" id="icat" style="margin:.6rem 0 0"></div></details>
+<p id="ok" role="status"></p><button type="button" id="nb" class="link">+ Note</button><input id="n" placeholder="Note for the next entry" aria-label="Note" autocomplete="off" hidden></form>
+
+
+<p id="t"></p><div id="r"></div>
+<div class="more"><button id="put">Add to my budget file</button><div id="alt"><button id="copy" class="link">Copy new entries</button><button id="clear" class="link">Clear pasted entries</button></div></div>
+<p id="m" aria-live="polite"></p><textarea id="x" rows="5" hidden style="width:100%"></textarea><p>Version 14</p></main>
+<script src="jszip.min.js"></script><script src="app.js"></script></body></html>

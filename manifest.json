@@ -1,0 +1,1 @@
+{"name": "Budget entry", "short_name": "Budget", "start_url": "./", "display": "standalone", "background_color": "#ECEFF1", "theme_color": "#ECEFF1", "icons": [{"src": "icon.png", "sizes": "512x512", "type": "image/png"}]}
